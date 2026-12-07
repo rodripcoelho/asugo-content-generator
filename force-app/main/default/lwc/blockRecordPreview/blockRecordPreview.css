@@ -1,0 +1,88 @@
+.state {
+    min-height: 8rem;
+    position: relative;
+}
+
+.toolbar {
+    align-items: end;
+    border-bottom: 1px solid #eef1f5;
+    display: flex;
+    gap: 0.5rem;
+    justify-content: space-between;
+    padding: 0.75rem 1rem;
+}
+
+.message {
+    border-bottom: 1px solid #eef1f5;
+    font-size: 0.8125rem;
+    padding: 0.75rem 1rem;
+}
+
+.preview-frame {
+    overflow: auto;
+    padding: 1rem;
+}
+
+.preview-frame_email {
+    background: #eef2f7;
+}
+
+.preview-frame_landing {
+    background: #ffffff;
+}
+
+.preview-frame_email .rendered-block {
+    background: #ffffff;
+    border: 1px solid #e3e8ef;
+    box-shadow: 0 12px 28px rgba(23, 43, 77, 0.08);
+    margin: 0 auto;
+    max-width: 680px;
+    min-height: 40px;
+}
+
+.preview-frame_landing .rendered-block {
+    margin: 0 auto;
+    max-width: 1120px;
+    min-height: 40px;
+}
+
+.marketer-panel {
+    border-top: 1px solid #eef1f5;
+    padding: 1rem;
+}
+
+h3 {
+    color: #172b4d;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin: 0 0 0.75rem;
+}
+
+.field-grid {
+    display: grid;
+    gap: 0.75rem;
+}
+
+.field-preview {
+    min-width: 0;
+}
+
+.field-label {
+    color: #3e4e5f;
+    display: block;
+    font-size: 0.75rem;
+    margin-bottom: 0.25rem;
+}
+
+.rich-text-preview {
+    background: #f7f9fb;
+    border: 1px solid #d8dde6;
+    border-radius: 0.25rem;
+    min-height: 2.25rem;
+    padding: 0.5rem 0.75rem;
+}
+
+.empty-text {
+    color: #5f6b7a;
+    margin: 0;
+}

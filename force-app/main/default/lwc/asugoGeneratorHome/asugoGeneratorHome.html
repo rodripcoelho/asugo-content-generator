@@ -1,0 +1,50 @@
+<template>
+    <lightning-card title="Content Generator Home" icon-name="utility:home">
+        <template if:true={summary.data}>
+            <div class="home">
+                <div class="metric-grid">
+                    <article class="metric">
+                        <span class="metric-label">Brands</span>
+                        <strong>{totalBrands}</strong>
+                    </article>
+                    <article class="metric">
+                        <span class="metric-label">Email Blocks</span>
+                        <strong>{emailBlocks}</strong>
+                    </article>
+                    <article class="metric">
+                        <span class="metric-label">Landing Blocks</span>
+                        <strong>{landingBlocks}</strong>
+                    </article>
+                </div>
+
+                <div class="link-grid">
+                    <lightning-button
+                        label="Instructions"
+                        icon-name="utility:knowledge_base"
+                        onclick={openInstructions}>
+                    </lightning-button>
+                    <lightning-button
+                        variant="brand"
+                        label="View / edit blocks"
+                        icon-name="utility:preview"
+                        onclick={openBlocks}>
+                    </lightning-button>
+                </div>
+            </div>
+        </template>
+
+        <template if:true={summary.error}>
+            <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template if:false={summary.data}>
+            <template if:false={summary.error}>
+                <div class="state">
+                    <lightning-spinner alternative-text="Loading Content Generator home" size="small"></lightning-spinner>
+                </div>
+            </template>
+        </template>
+    </lightning-card>
+</template>

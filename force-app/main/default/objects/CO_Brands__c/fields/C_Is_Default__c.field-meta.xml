@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>C_Is_Default__c</fullName>
+    <defaultValue>false</defaultValue>
+    <description>Marks the default active brand used when the marketer or API request does not provide a brand key.</description>
+    <label>Default Brand</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

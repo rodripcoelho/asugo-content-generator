@@ -1,0 +1,44 @@
+<template>
+    <lightning-card title="Brand Preview" icon-name="standard:brand">
+        <template if:true={isLoading}>
+            <div class="state">
+                <lightning-spinner alternative-text="Loading brand preview" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error">
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template if:true={hasBrand}>
+            <section class="preview-shell" style={canvasStyle}>
+                <div class="preview-card" style={cardStyle}>
+                    <template if:true={logoUrl}>
+                        <img class="brand-logo" src={logoUrl} alt={logoAltText} referrerpolicy="no-referrer" />
+                    </template>
+                    <p class="eyebrow" style={eyebrowStyle}>{statusLabel}</p>
+                    <h2 style={headingStyle}>{brandName}</h2>
+                    <p style={bodyStyle}>{description}</p>
+                    <div class="button-row">
+                        <span class="button" style={primaryButtonStyle}>Primary</span>
+                        <span class="button" style={secondaryButtonStyle}>Secondary</span>
+                        <span class="button" style={tertiaryButtonStyle}>Tertiary</span>
+                        <a class="label-link" href="#" style={labelLinkStyle} onclick={preventNavigation}>Label</a>
+                    </div>
+                </div>
+
+                <div class="swatch-grid">
+                    <template for:each={swatches} for:item="swatch">
+                        <div key={swatch.label} class="swatch-row">
+                            <span class="swatch" style={swatch.style}></span>
+                            <span>{swatch.label}</span>
+                            <code>{swatch.value}</code>
+                        </div>
+                    </template>
+                </div>
+            </section>
+        </template>
+    </lightning-card>
+</template>

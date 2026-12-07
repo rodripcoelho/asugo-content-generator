@@ -1,0 +1,76 @@
+<template>
+    <lightning-card title="Block Preview" icon-name="utility:preview">
+        <template if:true={isLoading}>
+            <div class="state">
+                <lightning-spinner alternative-text="Rendering block preview" size="small"></lightning-spinner>
+            </div>
+        </template>
+
+        <template if:true={errorMessage}>
+            <div class="slds-notify slds-notify_alert slds-alert_error">
+                <span>{errorMessage}</span>
+            </div>
+        </template>
+
+        <template if:false={isLoading}>
+            <template if:true={hasBlock}>
+                <div class="toolbar">
+                    <lightning-radio-group
+                        label="Channel"
+                        type="button"
+                        value={channel}
+                        options={channelOptions}
+                        onchange={handleChannelChange}>
+                    </lightning-radio-group>
+                    <lightning-button-icon
+                        icon-name="utility:refresh"
+                        alternative-text="Refresh"
+                        title="Refresh"
+                        onclick={refreshPreview}>
+                    </lightning-button-icon>
+                </div>
+
+                <template if:true={warningsText}>
+                    <div class="slds-text-color_weak message">{warningsText}</div>
+                </template>
+
+                <section class={frameClass}>
+                    <div class="rendered-block" lwc:dom="manual"></div>
+                </section>
+
+                <section class="marketer-panel">
+                    <h3>Marketer Inputs</h3>
+                    <template if:true={hasFields}>
+                        <div class="field-grid">
+                            <template for:each={fieldRows} for:item="field">
+                                <div key={field.key} class="field-preview">
+                                    <template if:true={field.isCheckbox}>
+                                        <lightning-input type="checkbox" label={field.label} checked={field.checked} disabled></lightning-input>
+                                    </template>
+                                    <template if:true={field.isCombobox}>
+                                        <lightning-combobox label={field.label} value={field.value} options={field.options} disabled></lightning-combobox>
+                                    </template>
+                                    <template if:true={field.isTextarea}>
+                                        <lightning-textarea label={field.label} value={field.value} disabled></lightning-textarea>
+                                    </template>
+                                    <template if:true={field.isFormattedRichText}>
+                                        <span class="field-label">{field.label}</span>
+                                        <div class="rich-text-preview">
+                                            <lightning-formatted-rich-text value={field.value}></lightning-formatted-rich-text>
+                                        </div>
+                                    </template>
+                                    <template if:true={field.isInput}>
+                                        <lightning-input type={field.inputType} label={field.label} value={field.value} disabled></lightning-input>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                    </template>
+                    <template if:false={hasFields}>
+                        <p class="empty-text">No marketer inputs</p>
+                    </template>
+                </section>
+            </template>
+        </template>
+    </lightning-card>
+</template>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomApplication xmlns="http://soap.sforce.com/2006/04/metadata">
+    <brand>
+        <headerColor>#215CA0</headerColor>
+        <logo>asUgo_Content_Generator_Icon</logo>
+        <logoVersion>1</logoVersion>
+        <shouldOverrideOrgTheme>false</shouldOverrideOrgTheme>
+    </brand>
+    <description>Generate brand-safe Salesforce CMS email and landing page content blocks.</description>
+    <formFactors>Small</formFactors>
+    <formFactors>Large</formFactors>
+    <isNavAutoTempTabsDisabled>false</isNavAutoTempTabsDisabled>
+    <isNavPersonalizationDisabled>true</isNavPersonalizationDisabled>
+    <isNavTabPersistenceDisabled>false</isNavTabPersistenceDisabled>
+    <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
+    <label>asUgo Content Generator</label>
+    <navType>Standard</navType>
+    <tabs>asugo_Generator_Home</tabs>
+    <tabs>CO_Brands__c</tabs>
+    <tabs>asugo_Preview_Blocks</tabs>
+    <tabs>asugo_Accelerator_Docs</tabs>
+    <uiType>Lightning</uiType>
+</CustomApplication>

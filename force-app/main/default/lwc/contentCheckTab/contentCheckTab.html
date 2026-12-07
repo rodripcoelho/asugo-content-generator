@@ -1,0 +1,43 @@
+<template>
+    <div class="slds-p-around_medium">
+        <div class="slds-text-heading_medium slds-m-bottom_medium">
+            Content Check
+        </div>
+
+        <template if:true={hasPreviewData}>
+            <section class="slds-box slds-m-bottom_medium">
+                <h2 class="slds-text-heading_small">Subject</h2>
+                <p class="slds-m-top_x-small">{subjectDisplay}</p>
+                <p>{subjectLength} characters</p>
+                <p class={subjectStatusClass}>{subjectStatus}</p>
+            </section>
+
+            <section class="slds-box slds-m-bottom_medium">
+                <h2 class="slds-text-heading_small">Preheader</h2>
+                <p class="slds-m-top_x-small">{preheaderDisplay}</p>
+                <p>{preheaderLength} characters</p>
+                <p class={preheaderStatusClass}>{preheaderStatus}</p>
+            </section>
+
+            <section class="slds-box slds-m-bottom_medium">
+                <h2 class="slds-text-heading_small">
+                    Preference Center
+                </h2>
+                <p class={preferenceCenterStatusClass}>
+                    {preferenceCenterStatus}
+                </p>
+            </section>
+
+            <section class="slds-box">
+                <h2 class="slds-text-heading_small">Overall Result</h2>
+                <p class={overallStatusClass}>{overallStatus}</p>
+            </section>
+        </template>
+
+        <template if:false={hasPreviewData}>
+            <div class="slds-text-color_error">
+                Unable to retrieve preview data.
+            </div>
+        </template>
+    </div>
+</template>

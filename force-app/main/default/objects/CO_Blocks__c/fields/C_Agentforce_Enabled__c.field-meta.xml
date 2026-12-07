@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>C_Agentforce_Enabled__c</fullName>
+    <defaultValue>true</defaultValue>
+    <description>Controls whether this block can be rendered by the packaged Agentforce and Flow invocable generation API.</description>
+    <label>Can it be used by Agentforce?</label>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

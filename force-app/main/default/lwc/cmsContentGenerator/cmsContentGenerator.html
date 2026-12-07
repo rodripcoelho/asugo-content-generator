@@ -1,0 +1,225 @@
+<template>
+    <div class={panelClass}>
+        <div class={bodyClass}>
+            <section class={controlPanelClass}>
+                <div class="mode-actions">
+                    <div class="compact-title">
+                        <img class="compact-logo" src={compassIconUrl} alt="asUgo Content Generator" />
+                        <span>asUgo Content Generator</span>
+                    </div>
+                    <lightning-button-group>
+                        <lightning-button label="Add block" variant={addModeVariant} onclick={switchToAddMode}></lightning-button>
+                        <lightning-button label="Edit block" variant={editModeVariant} onclick={switchToEditMode}></lightning-button>
+                    </lightning-button-group>
+                </div>
+
+                <template if:true={isEditMode}>
+                    <div class="edit-picker">
+                        <div class="generated-block-picker">
+                            <span class="block-picker-label">Find block</span>
+                            <button type="button" class={generatedBlockSelectorClass} onclick={handleGeneratedBlockMenuToggle} disabled={isGeneratedBlockPickerDisabled}>
+                                <span class="generated-block-selector-label">{generatedBlockSelectorLabel}</span>
+                                <lightning-icon icon-name="utility:down" size="xx-small" alternative-text="Open block selector"></lightning-icon>
+                            </button>
+                            <template if:true={showGeneratedBlockMenu}>
+                                <div class="generated-block-menu">
+                                    <template for:each={generatedBlockItems} for:item="block">
+                                        <button key={block.value} type="button" class={block.className} data-value={block.value} onclick={handleGeneratedBlockSelect} aria-pressed={block.isSelected}>
+                                            <span class="generated-block-option-label">{block.label}</span>
+                                            <template if:true={block.isDynamicContent}>
+                                                <span class="dynamic-content-option-tag" title="Dynamic Content">
+                                                    <lightning-icon icon-name="utility:flow" size="xx-small" variant="inverse" alternative-text="Dynamic Content"></lightning-icon>
+                                                    <span>Dynamic Content</span>
+                                                </span>
+                                                <span class="dynamic-content-variant">{block.variationLabel}</span>
+                                            </template>
+                                        </button>
+                                    </template>
+                                </div>
+                            </template>
+                        </div>
+                        <template if:true={selectedGeneratedBlockIsDynamicContent}>
+                            <div class="dynamic-content-badge" title="This generated block has Dynamic Content variations">
+                                <span class="slds-icon_container icon-background slds-box slds-p-around_xx-small">
+                                    <lightning-icon icon-name="utility:flow" size="x-small" variant="inverse" alternative-text="Dynamic Content"></lightning-icon>
+                                </span>
+                                <span class="dynamic-content-badge-text">Dynamic Content</span>
+                                <span class="dynamic-content-variant">{selectedGeneratedBlockVariationLabel}</span>
+                            </div>
+                        </template>
+                        <lightning-button label="Refresh" icon-name="utility:refresh" onclick={handleGeneratedBlocksRefresh}></lightning-button>
+                    </div>
+
+                    <template if:true={showEditEmptyState}>
+                        <div class="empty-edit-state slds-m-top_small">
+                            {editEmptyMessage}
+                        </div>
+                    </template>
+                </template>
+
+                <template if:true={showBrandRegion}>
+                    <section class="brand-region">
+                        <template if:true={showBrandDropdown}>
+                            <lightning-combobox label="Brand" value={brandKey} options={brandOptions} onchange={handleBrandChange}></lightning-combobox>
+
+                            <template if:true={selectedBrand}>
+                                <div class="selected-brand">
+                                    <template if:true={selectedBrandLogoUrl}>
+                                        <img class="selected-brand-logo" src={selectedBrandLogoUrl} alt={selectedBrandLogoAlt} referrerpolicy="no-referrer" />
+                                    </template>
+                                    <span class="selected-brand-name">{selectedBrand.name}</span>
+                                </div>
+                            </template>
+                        </template>
+
+                        <template if:true={showBrandCards}>
+                            <div class="brand-card-grid" aria-label="Brands">
+                                <template for:each={brandCardItems} for:item="brand">
+                                    <button key={brand.brandKey} type="button" class={brand.className} data-key={brand.brandKey} onclick={handleBrandCardSelect} aria-pressed={brand.isSelected}>
+                                        <template if:true={brand.logoUrl}>
+                                            <img class="brand-card-logo" src={brand.logoUrl} alt={brand.logoAlt} referrerpolicy="no-referrer" />
+                                        </template>
+                                        <span class="brand-card-name">{brand.name}</span>
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+                    </section>
+                </template>
+
+                <template if:true={showBlockPicker}>
+                    <section class="block-picker slds-m-top_small" aria-label="Block">
+                        <div class="block-picker-header">
+                            <span class="block-picker-label">Block</span>
+                        </div>
+                        <lightning-input
+                            type="search"
+                            variant="label-hidden"
+                            label="Search blocks"
+                            placeholder="Search blocks"
+                            value={blockSearchTerm}
+                            onchange={handleBlockSearchChange}
+                            disabled={isBlockPickerDisabled}>
+                        </lightning-input>
+
+                        <template if:true={hasBlockItems}>
+                            <div class="block-list" aria-label="Available blocks">
+                                <template for:each={blockItems} for:item="block">
+                                    <button key={block.value} type="button" class={block.className} data-key={block.value} onclick={handleBlockSelect} aria-pressed={block.isSelected}>
+                                        <span class="block-name">{block.label}</span>
+                                        <span class="block-meta">{block.meta}</span>
+                                    </button>
+                                </template>
+                            </div>
+                        </template>
+
+                        <template if:false={hasBlockItems}>
+                            <div class="empty-block-list">{blockPickerMessage}</div>
+                        </template>
+                    </section>
+                </template>
+
+                <template if:true={showSelectedBlockForm}>
+                    <section class="field-region slds-m-top_small">
+                        <template if:true={hasFields}>
+                            <template for:each={fieldDefinitions} for:item="field">
+                                <div key={field.fieldKey} class="slds-m-bottom_small">
+                                    <template if:true={field.isNavigationElements}>
+                                        <div class="navigation-builder">
+                                            <div class="navigation-builder-header">
+                                                <span>{field.label}</span>
+                                                <lightning-helptext content={field.helpText}></lightning-helptext>
+                                            </div>
+                                            <template for:each={field.navigationRows} for:item="row" for:index="index">
+                                                <div key={row.id} class="navigation-row">
+                                                    <lightning-input
+                                                        data-key={field.fieldKey}
+                                                        data-index={index}
+                                                        data-nav-field="label"
+                                                        label="Text"
+                                                        value={row.label}
+                                                        onchange={handleNavigationChange}>
+                                                    </lightning-input>
+                                                    <lightning-input
+                                                        data-key={field.fieldKey}
+                                                        data-index={index}
+                                                        data-nav-field="url"
+                                                        type="url"
+                                                        label="Link"
+                                                        value={row.url}
+                                                        onchange={handleNavigationChange}>
+                                                    </lightning-input>
+                                                    <lightning-button-icon
+                                                        icon-name="utility:delete"
+                                                        alternative-text="Remove navigation element"
+                                                        title="Remove"
+                                                        data-key={field.fieldKey}
+                                                        data-index={index}
+                                                        onclick={removeNavigationRow}>
+                                                    </lightning-button-icon>
+                                                </div>
+                                            </template>
+                                            <lightning-button label="Add link" icon-name="utility:add" data-key={field.fieldKey} onclick={addNavigationRow}></lightning-button>
+                                        </div>
+                                    </template>
+                                    <template if:false={field.isNavigationElements}>
+                                        <template if:true={field.isRichText}>
+                                            <lightning-input-rich-text data-key={field.fieldKey} label={field.label} value={field.value} onchange={handleRichTextChange}></lightning-input-rich-text>
+                                        </template>
+                                        <template if:false={field.isRichText}>
+                                            <template if:true={field.isTextarea}>
+                                                <lightning-textarea data-key={field.fieldKey} label={field.label} field-level-help={field.helpText} value={field.value} required={field.required} onchange={handleInputChange}></lightning-textarea>
+                                            </template>
+                                            <template if:false={field.isTextarea}>
+                                                <lightning-input data-key={field.fieldKey} type={field.inputType} label={field.label} field-level-help={field.helpText} value={field.value} required={field.required} onchange={handleInputChange}></lightning-input>
+                                            </template>
+                                        </template>
+                                    </template>
+                                </div>
+                            </template>
+                        </template>
+
+                        <c-transparent-color-input
+                            class="component-background-field"
+                            label="Background color"
+                            value={componentBackgroundColorValue}
+                            field-name="componentBackgroundColor"
+                            oncolorchange={handleComponentBackgroundColorChange}>
+                        </c-transparent-color-input>
+
+                        <lightning-input
+                            class="section-name-field"
+                            label="Section name"
+                            placeholder="CTA 1"
+                            value={blockInstanceName}
+                            onchange={handleBlockInstanceNameChange}>
+                        </lightning-input>
+
+                        <div class="form-actions">
+                            <template if:true={isAddMode}>
+                                <lightning-button variant="brand" label={primaryActionLabel} onclick={insertBlock} disabled={isInsertDisabled}></lightning-button>
+                            </template>
+                            <template if:true={isEditMode}>
+                                <lightning-button variant="brand" label={primaryActionLabel} onclick={updateSelectedBlock} disabled={isSaveDisabled}></lightning-button>
+                                <lightning-button variant="destructive-text" label="Delete" onclick={deleteSelectedBlock} disabled={isDeleteDisabled}></lightning-button>
+                            </template>
+                        </div>
+                    </section>
+                </template>
+
+                <template if:true={errorMessage}>
+                    <div class="message-region slds-text-color_error slds-m-top_small">{errorMessage}</div>
+                </template>
+
+                <template if:true={trustedUrlWarning}>
+                    <div class="message-region slds-notify slds-notify_alert slds-alert_warning slds-m-top_small">
+                        <div class="trusted-url-alert">
+                            <span>{trustedUrlWarning}</span>
+                            <lightning-button label="Open Trusted URLs" variant="base" onclick={openTrustedUrlsSetup}></lightning-button>
+                        </div>
+                    </div>
+                </template>
+            </section>
+        </div>
+    </div>
+</template>

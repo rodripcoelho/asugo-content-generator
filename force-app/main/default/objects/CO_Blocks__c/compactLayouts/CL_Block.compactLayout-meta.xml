@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>CL_Block</fullName>
+    <fields>Name</fields>
+    <fields>T_Block_Key__c</fields>
+    <fields>C_Status__c</fields>
+    <fields>C_Channel_Availability__c</fields>
+    <fields>C_Category__c</fields>
+    <label>Block</label>
+</CompactLayout>

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>C_Category__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <description>Lookup to the category used to group this block in standard Salesforce lists and the preview gallery.</description>
+    <label>Category</label>
+    <referenceTo>CO_Categories__c</referenceTo>
+    <relationshipLabel>Blocks</relationshipLabel>
+    <relationshipName>C_Blocks</relationshipName>
+    <required>false</required>
+    <trackFeedHistory>false</trackFeedHistory>
+    <trackHistory>true</trackHistory>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>asUgo Content Generator</masterLabel>
+    <description>Split-view Content Generator extension with block selection and configuration side by side.</description>
+    <targets>
+        <target>lightning__CmsEditorExtension</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__CmsEditorExtension">
+            <size width="x-large" height="640"></size>
+            <contentTypes>
+                <contentType fullyQualifiedName="sfdc_cms__email">
+                </contentType>
+                <contentType fullyQualifiedName="sfdc_cms__landingPage">
+                </contentType>
+            </contentTypes>
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>
